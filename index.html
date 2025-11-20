@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cinematic Portfolio — Alex Roe</title>
+    <meta name="description" content="Cinematic visuals for brands & stories — Designer, Photographer, Developer." />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.0/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+                        <rect width="24" height="24" rx="6" fill="#fff" opacity="0.1"></rect>
+                        <path d="M4 20v-8l8-6 8 6v8H4z" fill="#fff" />
+                    </svg>
+                    <span class="ms-2 brand-name">Alex Roe</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#case-study">Case Study</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#journal">Journal</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item ms-3">
+                            <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#bookModal">Book a Call</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="hero" class="hero d-flex align-items-center">
+            <div class="container">
+                <div class="row gy-4 align-items-center">
+                    <div class="col-lg-6 hero-left">
+                        <h1 class="display-5">Cinematic visuals for brands &amp; stories</h1>
+                        <p class="lead">I craft narrative-led design, photos and interactive experiences that move
+                            people.</p>
+
+                        <div class="d-flex gap-2 mb-3 hero-ctas">
+                            <a class="btn btn-primary btn-lg" href="#work">View Selected Work</a>
+                            <a class="btn btn-outline-secondary btn-lg" href="#" download>Download Media Kit (PDF)</a>
+                        </div>
+
+                        <div class="stats d-flex gap-4 mt-4" aria-hidden>
+                            <div>
+                                <div class="stat-number" data-target="72">0</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div>
+                                <div class="stat-number" data-target="28">0</div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div>
+                                <div class="stat-number" data-target="8">0</div>
+                                <div class="stat-label">Years</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 hero-right">
+                        <!-- Decorative animated scene (GSAP + CSS). Replaces heavier Three.js for wider compatibility -->
+                        <div class="hero-scene" role="img"
+                            aria-label="Abstract animated shapes representing creative work">
+                            <div class="shape shape-1"></div>
+                            <div class="shape shape-2"></div>
+                            <div class="shape shape-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Micro intro / value bullets -->
+        <section id="about" class="py-5 bg-light">
+            <div class="container">
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card p-4 h-100">
+                            <h3>Story-first design</h3>
+                            <ul>
+                                <li>Research driven concepts</li>
+                                <li>Visual narratives that convert</li>
+                            </ul>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card p-4 h-100">
+                            <h3>Performance & accessibility</h3>
+                            <ul>
+                                <li>Fast by default</li>
+                                <li>Accessible interactions</li>
+                            </ul>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card p-4 h-100">
+                            <h3>End-to-end craft</h3>
+                            <ul>
+                                <li>Photography, motion, code</li>
+                                <li>From strategy to delivery</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Work Gallery -->
+        <section id="work" class="py-6">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">Selected Work</h2>
+                    <div class="filters btn-group" role="tablist" aria-label="Work filters">
+                        <button class="btn btn-outline-dark active" data-filter="all">All</button>
+                        <button class="btn btn-outline-dark" data-filter="case">Case Studies</button>
+                        <button class="btn btn-outline-dark" data-filter="film">Film</button>
+                        <button class="btn btn-outline-dark" data-filter="photo">Photo</button>
+                        <button class="btn btn-outline-dark" data-filter="web">Web</button>
+                    </div>
+                </div>
+
+                <div class="row g-3 work-grid" id="workGrid">
+                    <!-- Work cards with data-category attributes -->
+                    <div class="col-12 col-md-6 col-lg-4 work-item" data-category="case">
+                        <div class="card h-100" tabindex="0">
+                            <img loading="lazy"
+                                src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&auto=format&fit=crop&w=1200"
+                                srcset="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&auto=format&fit=crop&w=600 600w, https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&auto=format&fit=crop&w=1200 1200w, https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&auto=format&fit=crop&w=2000 2000w"
+                                sizes="(max-width: 768px) 100vw, 33vw" class="card-img-top"
+                                alt="Lumen — cinematic brand film: texture and light">
+                            <div class="card-body">
+                                <h5 class="card-title">Brand Film — Lumen</h5>
+                                <p class="card-text">Short cinematic film for a sustainable brand.</p>
+                                <button class="stretched-link btn btn-link p-0 view-project" data-bs-toggle="modal"
+                                    data-bs-target="#workModal" data-title="Lumen"
+                                    data-desc="Brand film exploring motion and light."
+                                    data-img="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?w=1600&q=60&auto=format&fit=crop">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 work-item" data-category="photo">
+                        <div class="card h-100" tabindex="0">
+                            <img loading="lazy"
+                                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&w=1200"
+                                srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&w=600 600w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&w=1200 1200w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&w=2000 2000w"
+                                sizes="(max-width: 768px) 100vw, 33vw" class="card-img-top"
+                                alt="Atlas — editorial portrait series">
+                            <div class="card-body">
+                                <h5 class="card-title">Portrait Series — Atlas</h5>
+                                <p class="card-text">Editorial portraits for a design magazine.</p>
+                                <button class="stretched-link btn btn-link p-0 view-project" data-bs-toggle="modal"
+                                    data-bs-target="#workModal" data-title="Atlas"
+                                    data-desc="A portrait series exploring identity."
+                                    data-img="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&q=60&auto=format&fit=crop">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 work-item" data-category="web">
+                        <div class="card h-100" tabindex="0">
+                            <img loading="lazy"
+                                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&auto=format&fit=crop&w=1200"
+                                srcset="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&auto=format&fit=crop&w=600 600w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&auto=format&fit=crop&w=1200 1200w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&auto=format&fit=crop&w=2000 2000w"
+                                sizes="(max-width: 768px) 100vw, 33vw" class="card-img-top"
+                                alt="Circa — interactive web experience">
+                            <div class="card-body">
+                                <h5 class="card-title">Web Experience — Circa</h5>
+                                <p class="card-text">Interactive product site with motion UX.</p>
+                                <button class="stretched-link btn btn-link p-0 view-project" data-bs-toggle="modal"
+                                    data-bs-target="#workModal" data-title="Circa"
+                                    data-desc="A lightweight interactive product experience."
+                                    data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=60&auto=format&fit=crop">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add a few more items -->
+                    <div class="col-12 col-md-6 col-lg-4 work-item" data-category="film">
+                        <div class="card h-100" tabindex="0">
+                            <img loading="lazy"
+                                src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&auto=format&fit=crop&w=1200"
+                                srcset="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&auto=format&fit=crop&w=600 600w, https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&auto=format&fit=crop&w=1200 1200w, https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&auto=format&fit=crop&w=2000 2000w"
+                                sizes="(max-width: 768px) 100vw, 33vw" class="card-img-top"
+                                alt="Meridian — short documentary still">
+                            <div class="card-body">
+                                <h5 class="card-title">Short Doc — Meridian</h5>
+                                <p class="card-text">Documentary-style short film.</p>
+                                <button class="stretched-link btn btn-link p-0 view-project" data-bs-toggle="modal"
+                                    data-bs-target="#workModal" data-title="Meridian"
+                                    data-desc="Documentary short about makers."
+                                    data-img="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&q=60&auto=format&fit=crop">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 work-item" data-category="photo">
+                        <div class="card h-100" tabindex="0">
+                            <img loading="lazy"
+                                src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&auto=format&fit=crop&w=1200"
+                                srcset="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&auto=format&fit=crop&w=600 600w, https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&auto=format&fit=crop&w=1200 1200w, https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&auto=format&fit=crop&w=2000 2000w"
+                                sizes="(max-width: 768px) 100vw, 33vw" class="card-img-top"
+                                alt="Harbor — product still life photography">
+                            <div class="card-body">
+                                <h5 class="card-title">Still Life — Harbor</h5>
+                                <p class="card-text">Product and still-life photography.</p>
+                                <button class="stretched-link btn btn-link p-0 view-project" data-bs-toggle="modal"
+                                    data-bs-target="#workModal" data-title="Harbor" data-desc="Product still-life work."
+                                    data-img="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&q=60&auto=format&fit=crop">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Modal / Lightbox -->
+        <div class="modal fade" id="workModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title" id="workModalLabel">Project</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <img id="workModalImg" loading="lazy" src="" class="img-fluid rounded"
+                                    alt="Project image">
+                            </div>
+                            <div class="col-md-5">
+                                <h3 id="workModalTitle"></h3>
+                                <p id="workModalDesc"></p>
+                                <a class="btn btn-primary" href="#case-study" data-bs-dismiss="modal">Open Case
+                                    Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study: scrollytelling -->
+        <section id="case-study" class="py-6 bg-dark text-white">
+            <div class="container">
+                <h2>Case Study — Lumen</h2>
+                <div class="row g-5 align-items-center mt-4">
+                    <div class="col-lg-6">
+                        <h3>Problem</h3>
+                        <p>Small sustainable brand needed a cinematic launch film and identity assets that felt premium
+                            but approachable.</p>
+                        <div class="mt-4 metrics d-flex gap-4">
+                            <div>
+                                <div class="metric-number" data-target="48">0</div>
+                                <div class="metric-label">% Engagement</div>
+                            </div>
+                            <div>
+                                <div class="metric-number" data-target="3">0</div>
+                                <div class="metric-label">Week Turnaround</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <img loading="lazy" src="https://picsum.photos/id/1018/1400/900"
+                            srcset="https://picsum.photos/id/1018/800/600 800w, https://picsum.photos/id/1018/1400/900 1400w, https://picsum.photos/id/1018/2000/1200 2000w"
+                            sizes="(max-width: 768px) 100vw, 50vw" class="img-fluid rounded"
+                            alt="Lumen case study: product and texture"
+                            onerror="this.onerror=null;this.src='https://picsum.photos/id/1018/1400/900'">
+                    </div>
+                </div>
+                <div class="scrolly mt-5">
+                    <!-- Approach step: text left, image right -->
+                    <div class="scrolly-step">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h4>Approach</h4>
+                                <p>We built a short film focusing on texture and light, paired with branded stills and
+                                    an immersive web teaser.</p>
+                            </div>
+                            <div class="col-md-6 d-flex justify-content-center">
+                                <img loading="lazy" src="https://picsum.photos/id/1025/900/600"
+                                    srcset="https://picsum.photos/id/1025/600/400 600w, https://picsum.photos/id/1025/900/600 900w, https://picsum.photos/id/1025/1600/1067 1600w"
+                                    sizes="(max-width: 768px) 100vw, 50vw" class="img-fluid rounded"
+                                    alt="Approach image: production still"
+                                    onerror="this.onerror=null;this.src='https://picsum.photos/id/1025/900/600'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Outcome step: text right, image left on larger screens -->
+                    <div class="scrolly-step mt-5">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 order-md-2">
+                                <h4>Outcome</h4>
+                                <p>Launch exceeded benchmarks and positioned the brand as a leader in its category.</p>
+                            </div>
+                            <div class="col-md-6 order-md-1 d-flex justify-content-center">
+                                <img loading="lazy" src="https://picsum.photos/id/1035/900/600"
+                                    srcset="https://picsum.photos/id/1035/600/400 600w, https://picsum.photos/id/1035/900/600 900w, https://picsum.photos/id/1035/1600/1067 1600w"
+                                    sizes="(max-width: 768px) 100vw, 50vw" class="img-fluid rounded"
+                                    alt="Outcome image: final visuals"
+                                    onerror="this.onerror=null;this.src='https://picsum.photos/id/1035/900/600'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Before/After Slider -->
+                    <div class="before-after mt-5">
+                        <h4>Before → After</h4>
+                        <div class="ba-wrap mt-3" data-before="https://picsum.photos/id/1035/1600/1000"
+                            data-after="https://picsum.photos/id/1025/1600/1000">
+                            <div class="ba-after"></div>
+                            <div class="ba-handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"
+                                aria-valuenow="50"></div>
+                        </div>
+                        <div class="ba-controls mt-2">
+                            <button class="btn btn-sm btn-outline-light" data-set="before">Show Before</button>
+                            <button class="btn btn-sm btn-outline-light" data-set="after">Show After</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+        </section>
+
+        <!-- Process / Timeline -->
+        <section id="process" class="py-6">
+            <div class="container">
+                <h2>Process & Services</h2>
+                <div class="timeline d-flex flex-column flex-md-row gap-3 mt-4">
+                    <div class="timeline-step p-3" data-step="discover" tabindex="0">
+                        <h5>Discover</h5>
+                        <p>Research, alignment, kickoff.</p>
+                    </div>
+                    <div class="timeline-step p-3" data-step="design" tabindex="0">
+                        <h5>Design</h5>
+                        <p>Concepts, art direction, motion frames.</p>
+                    </div>
+                    <div class="timeline-step p-3" data-step="build" tabindex="0">
+                        <h5>Build</h5>
+                        <p>Production, development, testing.</p>
+                    </div>
+                    <div class="timeline-step p-3" data-step="deliver" tabindex="0">
+                        <h5>Deliver</h5>
+                        <p>Launch, docs, handoff.</p>
+                    </div>
+                </div>
+                <div class="timeline-panel mt-3 p-4 bg-light rounded" id="timelinePanel">Hover a step to see details.
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients / Testimonials -->
+        <section id="clients" class="py-6 bg-light">
+            <div class="container">
+                <h2>Clients & Testimonials</h2>
+                <div class="row align-items-center mt-4">
+                    <div class="col-12 col-md-8">
+                        <div class="d-flex gap-4 flex-wrap client-logos" aria-hidden>
+                            <!-- Placeholder logos as inline SVGs -->
+                            <svg class="client" width="100" height="40" viewBox="0 0 100 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="40" rx="6" fill="#ddd" />
+                            </svg>
+                            <svg class="client" width="100" height="40" viewBox="0 0 100 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="40" rx="6" fill="#ddd" />
+                            </svg>
+                            <svg class="client" width="100" height="40" viewBox="0 0 100 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="40" rx="6" fill="#ddd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mt-3 mt-md-0">
+                        <blockquote class="testimonial p-4 rounded">
+                            <p>“Alex translated complex strategy into a beautiful film that doubled our engagement.”</p>
+                            <footer>- Jamie Park, CMO at Lumen</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal -->
+        <section id="journal" class="py-6">
+            <div class="container">
+                <h2>Journal & Notes</h2>
+                <div class="row g-3 mt-3">
+                    <div class="col-12 col-md-4">
+                        <article class="post-card p-3 h-100">
+                            <small class="tag">Process</small>
+                            <h5>Designing with Constraints</h5>
+                            <p class="mb-0">How limits create focused, meaningful work.</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="post-card p-3 h-100">
+                            <small class="tag">Behind the scenes</small>
+                            <h5>Shooting on Location</h5>
+                            <p class="mb-0">Lighting tricks for small crews.</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="post-card p-3 h-100">
+                            <small class="tag">Notes</small>
+                            <h5>Motion direction tips</h5>
+                            <p class="mb-0">Three principles for elegant animation.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-6 bg-dark text-white">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <h2>Let's create something together</h2>
+                        <p>Available for select projects. Tell me about your goals and timeline.</p>
+                        <p><a href="#" class="link-light">View calendar</a></p>
+                    </div>
+                    <div class="col-md-7">
+                        <form id="contactForm" class="needs-validation p-4 bg-white text-dark rounded" novalidate>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <div class="invalid-feedback">Please enter a valid email.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="type" class="form-label">Project Type</label>
+                                    <select id="type" class="form-select">
+                                        <option>Website</option>
+                                        <option>Film</option>
+                                        <option>Photoshoot</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="budget" class="form-label">Budget</label>
+                                    <input type="range" class="form-range" id="budget" min="1" max="5"
+                                        aria-label="Budget range">
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="message" class="form-control" rows="4" required></textarea>
+                                    <div class="invalid-feedback">Please include a short description.</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-dark" type="submit">Send Message</button>
+                                <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                            </div>
+                            <div id="contactNotice" class="mt-3" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 bg-light">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <strong>Alex Roe</strong>
+                <div class="small">© <span id="year"></span> All rights reserved.</div>
+            </div>
+            <div class="d-flex gap-3">
+                <a href="#" aria-label="GitHub" class="link-dark">GitHub</a>
+                <a href="#" aria-label="Instagram" class="link-dark">Instagram</a>
+                <a href="#" aria-label="Dribbble" class="link-dark">Dribbble</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book a Call</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a demo booking modal. Integrate with Calendly or your calendar provider.</p>
+                    <form id="bookForm">
+                        <div class="mb-3">
+                            <label for="bookName" class="form-label">Name</label>
+                            <input id="bookName" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookEmail" class="form-label">Email</label>
+                            <input id="bookEmail" type="email" class="form-control" required>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button class="btn btn-primary" type="submit">Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: Bootstrap and site JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

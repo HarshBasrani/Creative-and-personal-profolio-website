@@ -1,0 +1,159 @@
+/* styles.css
+   Custom theme styles for the cinematic portfolio.
+   Mobile-first, accessible, and tuned for Bootstrap base.
+*/
+
+:root{
+  --brand:#0d6efd;
+  --bg:#0f1720;
+  --muted:#6b7280;
+  --card:#ffffff;
+}
+
+html,body{height:100%;}
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: #fff;
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Smooth scrolling (only when user allows motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Focus-visible for keyboard users */
+:focus-visible{
+  outline:3px solid rgba(13,110,253,.18);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* Header */
+.site-header .brand-name{font-weight:600;letter-spacing:0.2px}
+
+/* HERO */
+.hero{padding:60px 0;min-height:70vh}
+.hero .display-5{font-weight:700;line-height:1.02}
+.hero .lead{color:var(--muted)}
+.hero-ctas .btn{min-width:180px}
+
+.hero-scene{height:320px;position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#071022 0%,#0b2840 100%);display:flex;align-items:center;justify-content:center}
+@media(min-width:992px){
+  /* Subtle hero shadow for depth (reduced to avoid heavy overlap) */
+  .hero-scene{box-shadow:0 18px 50px rgba(2,6,23,.18)}
+}
+
+/* Layout fixes to address spacing and alignment issues (from screenshot) */
+/* Process / timeline: keep steps balanced and panel clearly separated */
+#process .timeline{align-items:flex-start;gap:18px}
+#process .timeline-step{flex:1 1 220px;min-width:180px;padding:1.25rem;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:12px}
+#process .timeline-panel{min-height:90px;margin-top:1rem;padding:1.25rem;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+
+/* Ensure the timeline panel stretches full container width beneath steps on small screens */
+@media(max-width:767px){
+  #process .timeline{flex-direction:column}
+  #process .timeline-step{width:100%}
+}
+
+/* Clients & testimonial: center logos and keep testimonial aligned to the right */
+.client-logos{display:flex;align-items:center;gap:1rem;justify-content:flex-start}
+.client-logos .client{width:110px;height:40px;flex:0 0 auto;border-radius:6px}
+.testimonial{max-width:460px;margin-left:auto}
+
+/* Journal: give some breathing room under clients */
+#clients{padding-bottom:2.5rem}
+
+/* Contact section: ensure it does not visually overlap previous content and that form stands out */
+#contact{padding-top:3.5rem;padding-bottom:5rem;position:relative;z-index:0}
+#contact .bg-white{box-shadow:0 18px 50px rgba(2,6,23,.12)}
+
+/* Minor tweak: make cards align visually in rows to avoid odd white gutters */
+.work-grid .card{display:flex;flex-direction:column}
+.work-grid .card-body{flex:1}
+
+.shape{position:absolute;border-radius:50%;opacity:0.9;mix-blend-mode:screen}
+.shape-1{width:280px;height:280px;background:radial-gradient(circle at 30% 30%,#ff6b6b,transparent 40%);left:-60px;top:-40px;}
+.shape-2{width:160px;height:160px;background:linear-gradient(180deg,#6b8cff,#a3ffda);right:20px;top:30px}
+.shape-3{width:220px;height:220px;background:linear-gradient(180deg,#ffd36b,#ff8fb3);left:40px;bottom:-40px;}
+
+/* Stats */
+.stats{font-weight:700}
+.stat-number{font-size:1.25rem}
+.stat-label{font-size:.8rem;color:var(--muted)}
+
+/* Feature cards */
+.feature-card{background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:12px;transition:transform .25s ease,box-shadow .25s ease}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(16,24,40,.08)}
+.feature-card h3{margin-bottom:.6rem}
+
+/* Work grid */
+.work-grid .card{border-radius:12px;overflow:hidden}
+.work-grid img{height:220px;object-fit:cover}
+@media(min-width:992px){
+  .work-grid img{height:260px}
+}
+.filters .btn.active{background:var(--brand);color:#fff}
+.work-item{transition:transform .35s ease,opacity .25s ease}
+.work-item.hide{opacity:0;transform:translateY(8px);pointer-events:none;height:0;margin:0;padding:0}
+
+/* Modal image */
+.modal .modal-body img{max-height:60vh;object-fit:cover}
+@media(min-width:992px){
+  .modal .modal-body img{max-height:75vh}
+}
+
+/* Case study */
+#case-study{background:linear-gradient(180deg,#071322,#0b1b2b)}
+.scrolly-step img{width:100%;border-radius:12px}
+.metrics .metric-number{font-size:1.75rem;font-weight:700}
+.metrics .metric-label{color:#9aa6b2}
+
+/* Constrain the main case-study image so it doesn't become too large and stays visually aligned */
+#case-study .col-lg-6.d-flex img{max-width:540px;width:100%;height:auto;object-fit:cover}
+
+/* Scrolly-step image constraints and spacing to avoid collapse */
+.scrolly-step .col-md-6{display:flex;align-items:center}
+.scrolly-step .col-md-6 img{max-width:540px;width:100%;height:auto;object-fit:cover}
+.scrolly-step{padding:1rem 0}
+
+/* Before/After */
+.before-after .ba-wrap{position:relative;width:100%;max-width:900px;height:420px;border-radius:12px;overflow:hidden}
+.before-after .ba-wrap .ba-after{position:absolute;inset:0;background-size:cover;background-position:center}
+.before-after .ba-wrap::before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.2) brightness(.9)}
+.before-after .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:linear-gradient(180deg,#fff,#000);transform:translateX(-50%);cursor:ew-resize}
+.before-after .ba-wrap .ba-after{clip-path:inset(0 0 0 50%)}
+
+/* Timeline */
+.timeline{gap:12px}
+.timeline-step{background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.timeline-step:focus,.timeline-step:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(16,24,40,.06)}
+.timeline-panel{min-height:80px}
+
+/* Clients/testimonial */
+.testimonial{background:linear-gradient(180deg,#0b1220,#0f1724);color:#fff}
+.client-logos .client{opacity:0.85;transition:opacity .4s ease,transform .4s ease}
+.client-logos .client.show{opacity:1;transform:translateY(0)}
+
+/* Journal cards */
+.post-card{background:#fff;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease}
+.post-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(16,24,40,.06)}
+.post-card .tag{font-size:.75rem;color:var(--muted)}
+
+/* Contact */
+#contact .form-control:focus{box-shadow:0 0 0 .15rem rgba(13,110,253,.12)}
+
+/* Footer */
+footer{background:#f8f9fa}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+
+/* Responsive tweaks */
+@media(min-width:992px){
+  .hero{min-height:80vh}
+  .hero-scene{height:480px}
+}
